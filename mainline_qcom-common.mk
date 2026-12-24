@@ -16,7 +16,9 @@ MAINLINE_QCOM_COMMON_SOC_PATH := $(MAINLINE_QCOM_COMMON_PATH)/soc/$(TARGET_QCOM_
 include $(MAINLINE_QCOM_COMMON_SOC_PATH)/product.mk
 
 # Build environment
-ifeq ($(wildcard hardware/qcom-caf/common/Android.bp),)
+# The vendor mountpoint modules come from hardware/qcom-caf/common (LineageOS)
+# or device/qcom/common (AOSPA) when the ROM has either.
+ifeq ($(wildcard hardware/qcom-caf/common/Android.bp)$(wildcard device/qcom/common/Android.bp),)
 $(call soong_config_set_bool,mainline_qcom_common,path_hardware_qcom_caf_common_is_absent,true)
 endif
 
